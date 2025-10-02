@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Typer</title>
+</head>
+<body>
+    <h2>Enter Text to Autotype</h2>
+    <textarea id="textInput" rows="5" cols="40"></textarea><br><br>
+    <button onclick="sendText()">Run</button>
+
+    <script>
+        function sendText() {
+            let text = document.getElementById("textInput").value;
+            fetch("http://127.0.0.1:5000/run", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ text: text })
+            })
+            .then(response => response.json())
+            .then(data => alert(data.message));
+        }
+    </script>
+</body>
+</html>
